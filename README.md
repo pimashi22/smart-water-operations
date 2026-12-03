@@ -152,7 +152,7 @@ The modular architecture allows individual components to be developed, tested, a
 
 Explore the frontend interface of the Smart Water Operations platform.
 
-The following gallery is prepared for screenshots of the actual application. Add your screenshots to the `docs/screenshots/` folder using the filenames shown below.
+Add your actual application screenshots to `docs/screenshots/` using the filenames shown below. They will then appear directly on this README page.
 
 ### 🏠 Main Dashboard
 
