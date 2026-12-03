@@ -17,11 +17,9 @@
   <a href="#overview">Overview</a> •
   <a href="#features">Features</a> •
   <a href="#architecture">Architecture</a> •
-  <a href="#screenshots">Screenshots</a> •
   <a href="#technology-stack">Technology Stack</a> •
   <a href="#installation">Installation</a> •
-  <a href="#team-contributions">Team</a>
-</p>
+ </p>
 
 ---
 
@@ -312,6 +310,7 @@ Test suites cover router authentication and API behaviour, collector operations 
 ## 👥 Team Contributions
 
 This was developed as a university group project (IR3041). Contributed by the team members.
+Individual contribution on Analysis agent development , testing and integration.
 ---
 
 ## 🚀 Future Improvements
