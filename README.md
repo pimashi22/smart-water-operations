@@ -344,21 +344,6 @@ Test suites cover router authentication and API behaviour, collector operations 
 
 ---
 
-## 👥 Team Contributions
-
-This was developed as a university group project (IR3041). Contributions by component:
-
-| Component | Contributor |
-| --- | --- |
-| Analysis Agent, EDA, preprocessing and forecasting model (`iwra/`) | [Pimashi](https://github.com/pimashi22) |
-| Collector Agent | TEAMMATE NAME |
-| Information Retrieval Module | TEAMMATE NAME |
-| Alert Agent | TEAMMATE NAME |
-| Summarizer Agent | TEAMMATE NAME |
-| Router Agent and dashboard | TEAMMATE NAME |
-
----
-
 ## 🚀 Future Improvements
 
 - Integration of real-time water consumption data
