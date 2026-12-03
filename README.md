@@ -2,23 +2,36 @@
 
 ### An Intelligent Multi-Agent System for Smart Water Management
 
-\<p align="center">   \<strong>Making water management smarter through AI, machine learning, and multi-agent collaboration.\</strong> \</p>
+<p align="center">
+  <strong>Making water management smarter through AI, machine learning, and multi-agent collaboration.</strong>
+</p>
 
-\<p align="center">   \<img src="[https://img.shields.io/badge/Project-Smart%20Water%20Operations-0077B6?style=for-the-badge](https://img.shields.io/badge/Project-Smart%20Water%20Operations-0077B6?style=for-the-badge)" alt="Project">   \<img src="[https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge\&logo=python\&logoColor=white)" alt="Python">   \<img src="[https://img.shields.io/badge/FastAPI-APIs-009688?style=for-the-badge&logo=fastapi&logoColor=white](https://img.shields.io/badge/FastAPI-APIs-009688?style=for-the-badge\&logo=fastapi\&logoColor=white)" alt="FastAPI">   \<img src="[https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge](https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge)" alt="Development Status"> \</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Project-Smart%20Water%20Operations-0077B6?style=for-the-badge" alt="Project">
+  <img src="https://img.shields.io/badge/Python-Backend-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python">
+  <img src="https://img.shields.io/badge/FastAPI-APIs-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI">
+  <img src="https://img.shields.io/badge/Status-In%20Development-orange?style=for-the-badge" alt="Development Status">
+</p>
 
-\<p align="center">   \<a href="#-overview">Overview\</a> •   \<a href="#-features">Features\</a> •   \<a href="#-architecture">Architecture\</a> •   \<a href="#-screenshots">Screenshots\</a> •   \<a href="#-technology-stack">Technology Stack\</a> •   \<a href="#-installation">Installation\</a> \</p>
+<p align="center">
+  <a href="#overview">Overview</a> •
+  <a href="#features">Features</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#screenshots">Screenshots</a> •
+  <a href="#technology-stack">Technology Stack</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#team-contributions">Team</a>
+</p>
 
 ---
 
 ## 🌊 Overview
 
-**Smart Water Operations** is an intelligent, AI-powered multi-agent platform designed to support smarter and more efficient water management operations.
+**Smart Water Operations** is an AI-powered multi-agent platform that supports water management operations. It combines data analysis, machine learning, information retrieval and specialised agents to turn water-related data into useful insights.
 
-The system combines data analysis, machine learning, information retrieval, and specialised agents to transform water-related data into meaningful insights.
+Instead of one monolithic application, the platform is a set of six cooperating FastAPI services. Each handles one task, and a central **Router Agent** coordinates communication between them. An interactive dashboard gives users access to forecasts, anomaly alerts, summaries and policy search.
 
-Instead of relying on a single application component, the platform consists of multiple specialised agents, each responsible for a particular task. A central Router Agent coordinates communication between these components, enabling them to work together as an integrated system.
-
-Through an interactive frontend dashboard, users can access system functionalities and explore relevant information and operational insights.
+> **Note:** The policy documents used by the retrieval module are short illustrative samples, not real utility policies.
 
 ### 🎯 Our Mission
 
@@ -28,81 +41,77 @@ To support intelligent water management through data-driven insights, automated 
 
 ## ✨ Features
 
-\<table>
-\<tr>
-\<td width="50%" valign="top">
+<table>
+<tr>
+<td width="50%" valign="top">
 
 ### 📊 Water Data Analysis
 
 - Historical water consumption analysis
-- Exploratory data analysis (EDA)
-- Identification of consumption patterns
-- Data-driven operational insights
+- Exploratory data analysis (EDA) notebook
+- Identification of consumption patterns across five zones
+- Data cleaning and time-series feature engineering
 
-\</td>
-\<td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 ### 🤖 Machine Learning & Forecasting
 
-- Water consumption forecasting
-- Random Forest-based modelling
-- Predictions using historical data
-- Model evaluation and improvement
+- Water consumption forecasting with a Random Forest regressor
+- Lag, rolling, calendar, rainfall and reservoir features
+- Time-based train/test split
+- Evaluation against baselines with time-series cross-validation
 
-\</td>
-\</tr>
-\<tr>
-\<td width="50%" valign="top">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
 ### 🚨 Anomaly Detection & Alerts
 
-- Identification of unusual consumption behaviour
-- Alert-related processing
-- Support for monitoring water usage
-- Communication of important events
+- Per-zone standardised scoring of consumption readings
+- Anomaly flagging for unusual usage
+- Alert generation and communication through the router
 
-\</td>
-\<td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 ### 🔎 Information Retrieval
 
-- Document and knowledge searching
-- BM25-based retrieval
-- TF-IDF text representation
-- Retrieval of relevant information
+- BM25 retrieval over a policy document corpus
+- TF-IDF text representation and domain synonym expansion
+- Rule-based named-entity extraction
+- Held-out retrieval evaluation (P@3, R@3, MRR, nDCG, MAP)
 
-\</td>
-\</tr>
-\<tr>
-\<td width="50%" valign="top">
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
 
 ### 📝 Intelligent Summarisation
 
-- Summarisation of relevant information
-- Concise presentation of system outputs
-- Easier understanding of operational information
+- Concise summaries of system outputs
+- Optional local LLM summaries through Ollama
+- Rule-based fallback when Ollama is not installed
 
-\</td>
-\<td width="50%" valign="top">
+</td>
+<td width="50%" valign="top">
 
 ### 🖥️ Interactive Dashboard
 
-- Centralised user interface
-- Access to system functionalities
-- Visual presentation of relevant information
-- Interaction with the multi-agent platform
+- Single web interface served by the router
+- Access to forecasts, alerts, summaries and policy search
+- Simulated live readings from the collector agent
 
-\</td>
-\</tr>
-\</table>
+</td>
+</tr>
+</table>
 
 ---
 
 ## 🏗️ Architecture
 
-The platform follows a modular multi-agent architecture. Each agent performs a specialised responsibility, while the Router Agent coordinates communication between the components.
-
-### High-Level System Architecture
+The platform follows a modular multi-agent architecture. Each agent has a specialised responsibility, and the Router Agent coordinates communication between them over REST/JSON.
 
 ```mermaid
 flowchart TD
@@ -134,322 +143,254 @@ flowchart TD
 
 ### 🧩 Core System Components
 
-| Component                           | Responsibility                                                      |
-| ----------------------------------- | ------------------------------------------------------------------- |
-| 🧭 **Router Agent**                 | Central coordination and request routing between system components  |
-| 📥 **Collector Agent**              | Handles data collection-related operations                          |
-| 📊 **Analysis Agent**               | Performs data analysis, forecasting, and anomaly-related processing |
-| 🚨 **Alert Agent**                  | Handles alert-related operations                                    |
-| 📝 **Summarizer Agent**             | Generates concise summaries of relevant information                 |
-| 🔎 **Information Retrieval Module** | Searches and retrieves relevant knowledge                           |
-| 🖥️ **Frontend Dashboard**          | Provides the interface for user interaction and visualisation       |
+| Component | Responsibility |
+| --- | --- |
+| 🧭 **Router Agent** | Central coordination, request routing and dashboard hosting |
+| 📥 **Collector Agent** | Replays and stores simulated water readings |
+| 📊 **Analysis Agent** | Forecasting and anomaly-related processing |
+| 🚨 **Alert Agent** | Alert generation and handling |
+| 📝 **Summarizer Agent** | Concise summaries of relevant information |
+| 🔎 **Information Retrieval Module** | Policy search and entity extraction |
+| 🖥️ **Frontend Dashboard** | User interface and visualisation |
 
-The modular architecture allows individual components to be developed, tested, and maintained independently.
+The modular design lets each component be developed, tested and run independently. The inter-agent protocol is described in [`router-agent/AGENT_COMMUNICATION_PROTOCOL.md`](router-agent/AGENT_COMMUNICATION_PROTOCOL.md).
 
 ---
 
 ## 🖥️ Screenshots
 
-Explore the frontend interface of the Smart Water Operations platform.
+### Main Dashboard
 
-Add your actual application screenshots to `docs/screenshots/` using the filenames shown below. They will then appear directly on this README page.
+<p align="center">
+  <img src="docs/screenshots/main-dashboard.png" alt="Smart Water Operations Main Dashboard" width="95%">
+</p>
 
-### 🏠 Main Dashboard
+### Water Consumption Analysis
 
-\<p align="center">
-&#x20; \<img src="docs/screenshots/main-dashboard.png" alt="Smart Water Operations Main Dashboard" width="95%">
-\</p>
+<p align="center">
+  <img src="docs/screenshots/water-analysis.png" alt="Water Consumption Analysis" width="95%">
+</p>
 
-\<p align="center">
-&#x20; \<em>Main dashboard of the Smart Water Operations platform.\</em>
-\</p>
+### Forecasting & Predictions
 
-### 📊 Water Consumption Analysis
+<p align="center">
+  <img src="docs/screenshots/forecasting.png" alt="Water Consumption Forecasting" width="95%">
+</p>
 
-\<p align="center">
-&#x20; \<img src="docs/screenshots/water-analysis.png" alt="Water Consumption Analysis" width="95%">
-\</p>
+### Alerts & Notifications
 
-\<p align="center">
-&#x20; \<em>Water consumption analysis and operational insights.\</em>
-\</p>
+<p align="center">
+  <img src="docs/screenshots/alerts.png" alt="Alerts and Notifications" width="95%">
+</p>
 
-### 🔮 Forecasting & Predictions
+### Information Retrieval
 
-\<p align="center">
-&#x20; \<img src="docs/screenshots/forecasting.png" alt="Water Consumption Forecasting" width="95%">
-\</p>
-
-\<p align="center">
-&#x20; \<em>Machine learning-based water consumption forecasting.\</em>
-\</p>
-
-### 🚨 Alerts & Notifications
-
-\<p align="center">
-&#x20; \<img src="docs/screenshots/alerts.png" alt="Alerts and Notifications" width="95%">
-\</p>
-
-\<p align="center">
-&#x20; \<em>Alert-related information and notifications.\</em>
-\</p>
-
-### 🔎 Information Retrieval
-
-\<p align="center">
-&#x20; \<img src="docs/screenshots/information-retrieval.png" alt="Information Retrieval Interface" width="95%">
-\</p>
-
-\<p align="center">
-&#x20; \<em>Information retrieval interface for accessing relevant knowledge.\</em>
-\</p>
+<p align="center">
+  <img src="docs/screenshots/information-retrieval.png" alt="Information Retrieval Interface" width="95%">
+</p>
 
 ---
 
 ## 🛠️ Technology Stack
 
-The project brings together technologies for backend development, machine learning, data processing, information retrieval, and frontend development.
+<p align="center">
+  <img src="https://skillicons.dev/icons?i=python,fastapi,html,css,js,git,github,vscode" alt="Technologies and Development Tools">
+</p>
 
-\<p align="center">
-&#x20; \<img src="[https://skillicons.dev/icons?i=python,fastapi,html,css,js,git,github,vscode](https://skillicons.dev/icons?i=python,fastapi,html,css,js,git,github,vscode)" alt="Technologies and Development Tools">
-\</p>
-
-### Technologies and Their Applications
-
-| Technology        | Purpose                                 |
-| ----------------- | --------------------------------------- |
-| **Python**        | Backend development and data processing |
-| **FastAPI**       | REST API development                    |
-| **Pandas**        | Data manipulation and analysis          |
-| **Scikit-learn**  | Machine learning                        |
-| **Random Forest** | Water consumption forecasting           |
-| **BM25**          | Information retrieval                   |
-| **TF-IDF**        | Text representation and retrieval       |
-| **HTML**          | Frontend structure                      |
-| **CSS**           | Frontend styling                        |
-| **JavaScript**    | Frontend functionality                  |
-| **Git & GitHub**  | Version control and collaboration       |
+| Technology | Purpose |
+| --- | --- |
+| **Python** | Backend development and data processing |
+| **FastAPI / Uvicorn** | REST API services |
+| **Pandas / NumPy** | Data manipulation and analysis |
+| **Scikit-learn** | Random Forest forecasting model |
+| **SQLite** | Collector reading history |
+| **NLTK, BM25, TF-IDF** | Information retrieval |
+| **Ollama (optional)** | Local LLM summarisation (`llama3.2:3b`) |
+| **Jupyter, Matplotlib, Seaborn** | Exploratory data analysis |
+| **HTML / CSS / JavaScript** | Dashboard frontend |
+| **pytest** | Automated testing |
+| **Git & GitHub** | Version control and collaboration |
 
 ---
 
 ## 📁 Project Structure
 
-The project is organised into specialised modules and agent directories.
-
 ```text
 smart-water-operations/
 │
-├── iwra/                       # Analysis Agent
-│   ├── data/                   # Datasets
-│   ├── model/                  # Trained models and artifacts
-│   └── ...                     # Analysis and forecasting code
+├── iwra/                       # Forecasting and Analysis Agent
+│   ├── eda/                    # EDA notebook
+│   ├── data/                   # Raw and processed datasets
+│   ├── model/                  # Training script and trained model
+│   └── analysis-agent/         # Forecast and anomaly API
 │
 ├── collector-agent/            # Collector Agent
-│
 ├── alert-agent/                # Alert Agent
-│
 ├── summarizer-agent/           # Summarizer Agent
-│
 ├── router-agent/               # Router Agent and dashboard
-│
 ├── ir-module/                  # Information Retrieval Module
-│
 ├── tools/                      # Supporting tools
-│
-├── docs/                       # Project documentation
-│   └── screenshots/            # Frontend screenshots
+├── docs/screenshots/           # Dashboard screenshots
 │
 ├── requirements-all.txt        # Combined dependencies
-├── start_all.ps1               # Startup script
-│
+├── start_all.ps1               # Startup script (Windows)
 ├── ALL_AGENTS_RUN_GUIDE.md     # Agent execution guide
-├── Project_Run_Instructions.docx
-│
-└── README.md                   # Project documentation
+└── README.md
 ```
 
 ---
 
 ## ⚙️ Installation
 
-Follow the steps below to set up the project locally.
-
 ### Prerequisites
 
-Make sure you have installed:
+- Python 3.10 or newer
+- Git and pip
+- Windows PowerShell (for the provided startup script)
+- Optional: [Ollama](https://ollama.com) with the `llama3.2:3b` model for LLM summaries
 
-- Python 3.10 or a compatible version required by the project dependencies
-- Git
-- pip
-- Visual Studio Code or another suitable code editor
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
 git clone https://github.com/pimashi22/smart-water-operations.git
-```
-
-### 2. Navigate to the Project Directory
-
-```bash
 cd smart-water-operations
 ```
 
-### 3. Create a Virtual Environment
+### 2. Create a virtual environment
 
 ```bash
 python -m venv venv
 ```
 
-Activate the environment:
-
-**Windows PowerShell**
+Activate it:
 
 ```powershell
+# Windows PowerShell
 .\venv\Scripts\Activate.ps1
 ```
 
-**Linux / macOS**
-
 ```bash
+# Linux / macOS
 source venv/bin/activate
 ```
 
-### 4. Install Dependencies
+### 3. Install dependencies
 
 ```bash
 pip install -r requirements-all.txt
 ```
 
-### 5. Configure Environment Variables
+### 4. Configure environment variables
 
-Each relevant agent may require its own environment configuration.
+Several services need their own `.env` file.
 
-1. Locate the `.env.example` files.
-2. Create the corresponding `.env` files.
-3. Configure the required service credentials and settings.
-4. Use strong credentials for protected services.
-5. Never commit actual `.env` files or secret credentials to GitHub.
-
-Refer to the individual module documentation for configuration details.
+1. Find each `.env.example` file (for example in `router-agent/`, `ir-module/` and `collector-agent/`).
+2. Copy it to `.env` in the same folder.
+3. Replace the placeholder values with strong, unique credentials.
+4. Never commit real `.env` files to GitHub.
 
 ---
 
 ## ▶️ Running the System
 
-After completing the installation and environment configuration, start the system using the provided PowerShell script:
-
 ```powershell
 .\start_all.ps1
 ```
 
-For instructions on running individual agents, refer to:
+This starts all six services. When they are up, open the dashboard at **http://localhost:8000/**.
 
-📖 [**ALL_AGENTS_RUN_GUIDE.md**](ALL_AGENTS_RUN_GUIDE.md)
+To run agents individually, see [**ALL_AGENTS_RUN_GUIDE.md**](ALL_AGENTS_RUN_GUIDE.md).
 
-Ensure that the required services have started successfully before accessing the frontend.
+---
+
+## 📈 Evaluation
+
+The information retrieval module is evaluated on a small held-out query set (14 queries) with its shipped BM25 configuration (passages and query expansion):
+
+| Metric | Result |
+| --- | --- |
+| Precision@3 | 0.39 |
+| Recall@3 | 0.88 |
+| MRR | 0.96 |
+| nDCG@3 | 0.88 |
+| MAP@3 | 0.85 |
+
+Because the corpus and queries are small assignment samples, treat these figures as a demonstration of the evaluation method, not a production benchmark. Full results are in [`ir-module/evaluation_results.md`](ir-module/evaluation_results.md).
 
 ---
 
 ## 🧪 Testing
 
-Testing is performed to verify the functionality and reliability of individual system components.
-
-The project includes tests for different modules, including:
-
-- Router Agent authentication and API functionality
-- Collector Agent operations
-- Information Retrieval API functionality
-- Individual module behaviour and integration
-
-To run tests from a relevant module directory:
+Run the tests from a service directory:
 
 ```bash
+cd ir-module
 pytest
 ```
 
-Refer to the individual module documentation for additional testing requirements.
+Test suites cover router authentication and API behaviour, collector operations and the retrieval API.
 
 ---
 
 ## 🔐 Security
 
-Security is an important consideration in the development of the Smart Water Operations platform.
+- Authentication on protected service endpoints
+- Internal API keys handled server-side
+- Credentials configured through environment variables
+- No hard-coded demonstration credentials
+- `.env` files excluded from version control
 
-Security measures include:
-
-- Authentication for protected service endpoints
-- Separate dashboard authentication credentials
-- Server-side handling of internal service API keys
-- Environment-based configuration of sensitive credentials
-- Removal of hardcoded demonstration credentials
-- Exclusion of sensitive environment files from version control
-
-> **Security reminder:** Never publish API keys, passwords, private credentials, or sensitive configuration files in the repository.
+> **Reminder:** Never publish API keys, passwords or private configuration files in this repository.
 
 ---
 
 ## 👥 Team Contributions
 
-This project is developed collaboratively, with team members contributing to different areas of the multi-agent system.
+This was developed as a university group project (IR3041). Contributions by component:
 
-The main development areas include:
-
-- Data collection and processing
-- Data analysis and machine learning
-- Forecasting and anomaly detection
-- Alert generation and summarisation
-- Information retrieval
-- Backend development and agent coordination
-- Frontend development and visualisation
-- System integration, testing, and documentation
-
-Individual contributions can be documented as the project progresses.
+| Component | Contributor |
+| --- | --- |
+| Analysis Agent, EDA, preprocessing and forecasting model (`iwra/`) | [Pimashi](https://github.com/pimashi22) |
+| Collector Agent | TEAMMATE NAME |
+| Information Retrieval Module | TEAMMATE NAME |
+| Alert Agent | TEAMMATE NAME |
+| Summarizer Agent | TEAMMATE NAME |
+| Router Agent and dashboard | TEAMMATE NAME |
 
 ---
 
 ## 🚀 Future Improvements
 
-Potential future enhancements include:
-
 - Integration of real-time water consumption data
-- Improving forecasting and anomaly detection accuracy
-- Enhancing monitoring and reporting capabilities
-- Introducing more advanced dashboard visualisations
-- Expanding the information retrieval knowledge base
-- Improving communication and coordination between agents
-- Evaluating the platform using real-world water management scenarios
+- Improved forecasting and anomaly detection accuracy
+- Richer dashboard visualisations
+- A larger, real-world policy knowledge base
+- Evaluation on real water management scenarios
 
 ---
 
 ## 📚 Documentation
 
-For additional information about the project, refer to the following resources:
-
-| Resource                                   | Description                            |
-| ------------------------------------------ | -------------------------------------- |
-| [Agent Run Guide](ALL_AGENTS_RUN_GUIDE.md) | Instructions for running the agents    |
-| Project Run Instructions                   | Additional project execution guidance  |
-| Individual Agent Documentation             | Module-specific implementation details |
+| Resource | Description |
+| --- | --- |
+| [Agent Run Guide](ALL_AGENTS_RUN_GUIDE.md) | Instructions for running the agents |
+| [Communication Protocol](router-agent/AGENT_COMMUNICATION_PROTOCOL.md) | How the agents talk to each other |
+| [IR Evaluation](ir-module/evaluation_results.md) | Retrieval evaluation results |
 
 ---
 
 ## 📌 Project Status
 
-\<p align="center">
-&#x20; \<img src="[https://img.shields.io/badge/Development-In%20Progress-orange?style=for-the-badge](https://img.shields.io/badge/Development-In%20Progress-orange?style=for-the-badge)" alt="Development Status">
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Development-In%20Progress-orange?style=for-the-badge" alt="Development Status">
+</p>
 
-The Smart Water Operations platform is currently under development. Individual agents and system functionalities are being developed, tested, and integrated progressively.
+Individual agents are being developed, tested and integrated progressively.
 
 ---
 
-\<p align="center">
-&#x20; \<strong>💧 Smart Water Operations\</strong>
-&#x20; \<br>
-&#x20; \<em>Intelligent Insights. Coordinated Agents. Smarter Water Management.\</em>
-&#x20; \<br>\<br>
-&#x20; \<a href="[https://github.com/pimashi22/smart-water-operations](https://github.com/pimashi22/smart-water-operations)">
-&#x20;   \<img src="[https://img.shields.io/badge/Explore%20Project-GitHub-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/Explore%20Project-GitHub-181717?style=for-the-badge\&logo=github)" alt="Explore on GitHub">
-&#x20; \</a>
-\</p>
+<p align="center">
+  <strong>💧 Smart Water Operations</strong>
+  <br>
+  <em>Intelligent Insights. Coordinated Agents. Smarter Water Management.</em>
+</p>
