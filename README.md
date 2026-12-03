@@ -343,6 +343,10 @@ Test suites cover router authentication and API behaviour, collector operations 
 > **Reminder:** Never publish API keys, passwords or private configuration files in this repository.
 
 ---
+## 👥 Team Contributions
+
+This was developed as a university group project (IR3041). Contributed by the team members.
+---
 
 ## 🚀 Future Improvements
 
