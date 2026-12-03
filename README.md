@@ -157,40 +157,6 @@ The modular design lets each component be developed, tested and run independentl
 
 ---
 
-## 🖥️ Screenshots
-
-### Main Dashboard
-
-<p align="center">
-  <img src="docs/screenshots/main-dashboard.png" alt="Smart Water Operations Main Dashboard" width="95%">
-</p>
-
-### Water Consumption Analysis
-
-<p align="center">
-  <img src="docs/screenshots/water-analysis.png" alt="Water Consumption Analysis" width="95%">
-</p>
-
-### Forecasting & Predictions
-
-<p align="center">
-  <img src="docs/screenshots/forecasting.png" alt="Water Consumption Forecasting" width="95%">
-</p>
-
-### Alerts & Notifications
-
-<p align="center">
-  <img src="docs/screenshots/alerts.png" alt="Alerts and Notifications" width="95%">
-</p>
-
-### Information Retrieval
-
-<p align="center">
-  <img src="docs/screenshots/information-retrieval.png" alt="Information Retrieval Interface" width="95%">
-</p>
-
----
-
 ## 🛠️ Technology Stack
 
 <p align="center">
